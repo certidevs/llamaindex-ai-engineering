@@ -1,0 +1,59 @@
+# Entorno y metadatos
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+.DS_Store
+.idea/
+.vscode/
+
+# La clave no se sube
+.env
+.env.*
+!.env.example
+
+# Los datos se descargan con datos/descargar.py
+/datos/*
+!/datos/descargar.py
+
+# Ficheros y carpetas que generan los ejemplos, las prácticas y las pruebas
+entrada/
+fichas/
+fichas_reales.csv
+tabla.csv
+tabla_simple.csv
+revision.csv
+*.jsonl
+trazas.jsonl
+clientes.jsonl
+conversaciones.jsonl
+existencias_ropa.csv
+existencias.md
+flujo.html
+workflow_all_flows.mermaid
+brujula.db
+versiones/
+medidas/
+indice/
+indices/
+almacen/
+almacen_flujo/
+almacenes/
+cache_ingesta/
+qdrant-local/
+salidas/
+*.sqlite
+*.db
+*.json.gz
+conversacion.json
+informe*.json
+*.pdf
+*.docx
+*.png
+*.jpg
+# El pyproject y su candado van con el repositorio, aunque la raíz del proyecto
+# los tenga fuera: se vuelven a incluir aquí.
+!pyproject.toml
+!uv.lock

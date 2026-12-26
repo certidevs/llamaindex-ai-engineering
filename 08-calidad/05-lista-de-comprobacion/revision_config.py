@@ -1,0 +1,2 @@
+TOP_K = 3
+TRAZAS_ACTIVAS = False

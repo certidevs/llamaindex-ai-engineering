@@ -1,0 +1,57 @@
+[project]
+name = "llamaindex-ai-engineering"
+version = "0.1.0"
+description = "Código, datos y prácticas del curso de LlamaIndex de CertiDevs"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "docx2txt>=0.8",
+    "fastapi>=0.115",
+    "fastembed>=0.7",
+    "httpx>=0.28",
+    "ipykernel>=6.29",
+    "llama-agents-server>=0.3",
+    "arize-phoenix-otel>=0.14",
+    "llama-index-core>=0.14",
+    "llama-index-embeddings-fastembed>=0.5",
+    "llama-index-llms-openai>=0.6",
+    "llama-index-readers-file>=0.5",
+    "llama-index-retrievers-bm25>=0.4",
+    "llama-index-tools-google>=0.5",
+    "llama-index-tools-mcp>=0.3",
+    "llama-index-utils-workflow>=0.3",
+    "llama-index-vector-stores-qdrant>=0.8",
+    "matplotlib>=3.9",
+    "openai>=2.0",
+    "openinference-instrumentation-llama-index>=0.3",
+    "pdfplumber>=0.11",
+    "python-docx>=1.1",
+    "python-dotenv>=1.0",
+    "qdrant-client>=1.13",
+    "reportlab>=4.2",
+    "rich>=13.9",
+    "sqlalchemy>=2.0",
+    "uvicorn>=0.32",
+]
+
+[dependency-groups]
+# Lo que usa el flujo de comprobación: pruebas y lectura de cuadernos.
+comprobacion = [
+    "pytest>=8.3",
+]
+# Solo para la lección de modelos en local: hace falta tener Ollama instalado aparte.
+local = [
+    "llama-index-embeddings-ollama>=0.5",
+    "llama-index-llms-ollama>=0.6",
+]
+# Solo para el reordenador de la lección de posprocesado: baja el modelo al ejecutarlo.
+rerank = [
+    "sentence-transformers>=3.0",
+]
+
+[tool.uv]
+# El repositorio no se instala como paquete: cada carpeta de lección se ejecuta tal cual.
+package = false
+default-groups = ["comprobacion"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

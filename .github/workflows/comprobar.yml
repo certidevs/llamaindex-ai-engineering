@@ -1,0 +1,54 @@
+name: comprobar
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Instalar uv
+        uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Instalar las bibliotecas
+        run: uv sync
+
+      - name: Descargar los datos de Brújula
+        run: uv run python datos/descargar.py
+
+      # Las pruebas y las prácticas no llaman a la API: usan documentos del repositorio y
+      # respuestas escritas a mano. Los ejemplos de las lecciones que sí llaman solo se
+      # comprueban en su código.
+      - name: Ejecutar las pruebas
+        run: uv run --group comprobacion pytest -q
+
+      - name: Comprobar prácticas y soluciones
+        run: |
+          while IFS= read -r practica; do
+            solucion="${practica%practica_*.py}soluciones/$(basename "$practica")"
+            echo "::group::$practica"
+            if uv run python "$practica" > /dev/null 2>&1; then
+              echo "El enunciado debería fallar: $practica"
+              exit 1
+            fi
+            uv run python "$solucion"
+            echo "::endgroup::"
+          done < <(find [0-9][0-9]-*/practicas -maxdepth 1 -name 'practica_*.py' | sort)
+
+      - name: Compilar los ejemplos de las lecciones
+        run: |
+          while IFS= read -r fichero; do
+            echo "::group::$fichero"
+            uv run python -m py_compile "$fichero"
+            echo "::endgroup::"
+          done < <(find [0-9][0-9]-* plantillas -name '*.py' | sort)
+
+      # Los cuadernos no se ejecutan: necesitan clave y gastan saldo. Se comprueba que el
+      # código de sus celdas está bien escrito.
+      - name: Comprobar el código de los cuadernos
+        run: uv run pytest -q tests/test_cuadernos.py
