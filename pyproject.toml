@@ -51,6 +51,8 @@ rerank = [
 [tool.uv]
 # El repositorio no se instala como paquete: cada carpeta de lección se ejecuta tal cual.
 package = false
+# En Linux, nltk se niega a abrir ficheros enlazados con la caché de uv: se copian.
+link-mode = "copy"
 default-groups = ["comprobacion"]
 
 [tool.pytest.ini_options]

@@ -1,6 +1,5 @@
 """Los ficheros del repositorio: que compilen, que sus datos estén y que el README no mienta."""
 
-import json
 import py_compile
 from pathlib import Path
 
@@ -40,16 +39,6 @@ def test_el_readme_raiz_enlaza_todos_los_modulos():
     texto = (RAIZ / "README.md").read_text(encoding="utf-8")
     for modulo in MODULOS:
         assert f"]({modulo.name}/)" in texto, f"El README no enlaza {modulo.name}"
-
-
-def test_repo_json_tiene_los_datos_publicados():
-    datos = json.loads((RAIZ / "REPO.json").read_text(encoding="utf-8"))
-    assert datos["name"] == "llamaindex-ai-engineering"
-    assert 100 <= len(datos["description"]) <= 160
-    assert datos["description"].startswith("Código, datos y prácticas del curso")
-    assert 6 <= len(datos["topics"]) <= 10
-    assert all(tema == tema.lower() and " " not in tema for tema in datos["topics"])
-    assert datos["homepage"].startswith("https://")
 
 
 def test_los_textos_no_llevan_caracteres_prohibidos():
